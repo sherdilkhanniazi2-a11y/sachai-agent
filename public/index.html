@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ur">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SachAI Agent — Scam ya Sahi? Agent check karega</title>
+  <meta name="description" content="SachAI Agent: aik tool-using AI agent jo shak wala message parh kar, web search aur link check karke, saboot ke saath faisla deta hai. Zyrelyx Global AI Hackathon 2026 entry." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">🛡️ <strong>SachAI Agent</strong></div>
+    <div class="tag">Scam ya Sahi? — Agent khud check karega</div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1>Shak wala message yahan paste karo</h1>
+      <p class="sub">SMS, WhatsApp ya koi bhi message — agent 5 steps mein check karega: parhega, web search karega, link dekhega, score lagayega, phir faisla dega.</p>
+
+      <textarea id="msg" rows="4" maxlength="2000" placeholder="Yahan message paste karo…&#10;Masalan: BISP ki taraf se 8171 par message aya hai ke apki 25,000 ki kist manzoor hui, link par click karke OTP bhej dein."></textarea>
+      <div class="row">
+        <button id="checkBtn" class="primary">🔍 Check Karo</button>
+        <span id="count" class="muted">0 / 2000</span>
+      </div>
+
+      <div class="samples">
+        <span>Try karo:</span>
+        <button data-sample="bisp">BISP scam</button>
+        <button data-sample="otp">Bank OTP scam</button>
+        <button data-sample="lottery">Lottery scam</button>
+        <button data-sample="sbp">SBP warning (sahi)</button>
+      </div>
+      <p id="error" class="error" hidden></p>
+    </section>
+
+    <section id="traceCard" class="card" hidden>
+      <h2>🤖 Agent ka trace — live steps</h2>
+      <ol id="trace" class="trace"></ol>
+    </section>
+
+    <section id="resultCard" class="card" hidden>
+      <div class="verdict-row">
+        <div>
+          <div id="verdictLabel" class="verdict"></div>
+          <div id="summary" class="summary"></div>
+        </div>
+        <div class="score-box">
+          <div id="scoreNum" class="score-num">–</div>
+          <div class="muted">/ 100</div>
+          <div id="method" class="muted small"></div>
+        </div>
+      </div>
+
+      <div class="scorebar"><div id="scoreFill"></div></div>
+
+      <h3>📋 Saboot (evidence)</h3>
+      <ul id="evidence" class="evidence"></ul>
+
+      <h3>🔗 Sources</h3>
+      <ul id="sources" class="sources"></ul>
+
+      <h3>✅ Aage kya karo</h3>
+      <ul id="advice" class="advice"></ul>
+
+      <div class="row">
+        <button id="shareBtn" class="secondary">📲 WhatsApp par share karo</button>
+      </div>
+    </section>
+
+    <section class="card how">
+      <h2>Agent kaise kaam karta hai?</h2>
+      <ol class="steps">
+        <li><strong>Parse:</strong> message se link, number, idara aur maang nikalta hai.</li>
+        <li><strong>Web search:</strong> claimed idara ke baare mein live web par scam reports dhoondta hai (Tavily). Key na ho to built-in knowledge base use karta hai — aur ye bata deta hai.</li>
+        <li><strong>URL check:</strong> har link ka domain, short-link aur official honay ki jaanch karta hai.</li>
+        <li><strong>Score:</strong> scam patterns par 0–100 score lagata hai — har point ka saboot likhta hai.</li>
+        <li><strong>Verdict:</strong> SCAM / SHAK / SAHI faisla + aage kya karna hai.</li>
+      </ol>
+      <p class="muted small">Imandari se: ye heuristic + tool-based agent hai — 100% guarantee nahi. Hamesha official zariye se tasdeeq karo. Score 0–39 = SCAM, 40–69 = SHAK, 70–100 = SAHI.</p>
+    </section>
+  </main>
+
+  <footer class="muted small">
+    SachAI Agent · Sher Dil Khan · Zyrelyx Global AI Hackathon 2026 · MIT License · Koi API key repo mein nahi hai.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

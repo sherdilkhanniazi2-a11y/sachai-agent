@@ -1,0 +1,16 @@
+{
+  "description": "SachAI Agent \u2014 a tool-using scam-verification agent for Pakistan (Zyrelyx Global AI Hackathon 2026 entry)",
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "name": "sachai-agent",
+  "private": true,
+  "scripts": {
+    "dev": "node --watch --test tests/ 2>/dev/null; echo 'Run: npx netlify dev  (needs Netlify CLI) or: node scripts/local-server.mjs'",
+    "start": "node scripts/local-server.mjs",
+    "test": "node --test tests/agent.test.js"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
